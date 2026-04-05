@@ -1,0 +1,240 @@
+/* Kynd Tech - Global Custom Styles */
+
+:root {
+  --blue: #00AEEF;
+  --green: #00FF9C;
+  --dark: #000000;
+  --dark-surface: #0a0a0a;
+  --dark-card: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+}
+
+body {
+  background-color: #000000;
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Glow effects ─── */
+.glow-blue {
+  text-shadow: 0 0 10px #00AEEF, 0 0 20px #00AEEF, 0 0 40px #00AEEF;
+}
+.glow-green {
+  text-shadow: 0 0 10px #00FF9C, 0 0 20px #00FF9C, 0 0 40px #00FF9C;
+}
+.glow-box-blue {
+  box-shadow: 0 0 15px rgba(0, 174, 239, 0.4), 0 0 30px rgba(0, 174, 239, 0.2), inset 0 0 15px rgba(0, 174, 239, 0.05);
+}
+.glow-box-green {
+  box-shadow: 0 0 15px rgba(0, 255, 156, 0.4), 0 0 30px rgba(0, 255, 156, 0.2), inset 0 0 15px rgba(0, 255, 156, 0.05);
+}
+
+/* ─── Tech Grid Background ─── */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(0, 174, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 174, 239, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.tech-grid-green {
+  background-image:
+    linear-gradient(rgba(0, 255, 156, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── Orbitron font for headings ─── */
+.font-orbitron {
+  font-family: 'Orbitron', monospace;
+}
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ─── Circuit line animation ─── */
+@keyframes flow-right {
+  from { background-position: 0 0; }
+  to   { background-position: 200px 0; }
+}
+@keyframes flow-down {
+  from { background-position: 0 0; }
+  to   { background-position: 0 200px; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes scan-line {
+  0%   { top: -10%; }
+  100% { top: 110%; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes typing {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-rotate-slow { animation: rotate-slow 20s linear infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #00AEEF 0%,
+    #ffffff 30%,
+    #00FF9C 60%,
+    #00AEEF 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Futuristic Button ─── */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid #00AEEF;
+  color: #00AEEF;
+  transition: all 0.3s ease;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 174, 239, 0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover {
+  background: rgba(0, 174, 239, 0.15);
+  box-shadow: 0 0 20px rgba(0, 174, 239, 0.5), 0 0 40px rgba(0, 174, 239, 0.2);
+  color: #fff;
+}
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid #00FF9C;
+  color: #00FF9C;
+  transition: all 0.3s ease;
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.btn-secondary:hover {
+  background: rgba(0, 255, 156, 0.15);
+  box-shadow: 0 0 20px rgba(0, 255, 156, 0.5), 0 0 40px rgba(0, 255, 156, 0.2);
+  color: #fff;
+}
+
+/* ─── Card hover effects ─── */
+.tech-card {
+  background: rgba(13, 13, 13, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.tech-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 174, 239, 0.04), transparent, rgba(0, 255, 156, 0.04));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tech-card:hover {
+  border-color: rgba(0, 174, 239, 0.3);
+  box-shadow: 0 0 30px rgba(0, 174, 239, 0.1), 0 20px 40px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+}
+.tech-card:hover::before { opacity: 1; }
+
+/* ─── Corner accents on cards ─── */
+.corner-accent::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 30px; height: 30px;
+  border-top: 2px solid #00AEEF;
+  border-right: 2px solid #00AEEF;
+  opacity: 0.6;
+}
+.corner-accent::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 30px; height: 30px;
+  border-bottom: 2px solid #00FF9C;
+  border-left: 2px solid #00FF9C;
+  opacity: 0.6;
+}
+
+/* ─── Section divider ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00AEEF, #00FF9C, transparent);
+  opacity: 0.3;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00AEEF, #00FF9C);
+  border-radius: 3px;
+}
+
+/* ─── Input styles ─── */
+.tech-input {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  transition: all 0.3s ease;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.tech-input:focus {
+  outline: none;
+  border-color: #00AEEF;
+  box-shadow: 0 0 15px rgba(0,174,239,0.2);
+  background: rgba(0,174,239,0.04);
+}
+.tech-input::placeholder { color: rgba(255,255,255,0.25); }
+
+/* ─── Noise overlay ─── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
